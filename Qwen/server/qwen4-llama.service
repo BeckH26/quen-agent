@@ -1,0 +1,20 @@
+[Unit]
+Description=Qwen4-35B-A3B Uncensored llama.cpp Server (Lazy Mode)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__RUN_USER__
+Group=__RUN_GROUP__
+WorkingDirectory=__BASE_DIR__
+Environment=CONFIG_FILE=__BASE_DIR__/config.env
+ExecStart=__BASE_DIR__/start-qwen-server.sh
+Restart=on-failure
+RestartSec=5
+LimitMEMLOCK=infinity
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

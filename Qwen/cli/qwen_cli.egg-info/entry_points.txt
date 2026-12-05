@@ -1,0 +1,3 @@
+[console_scripts]
+qwen = qwen_cli.main:main
+qwen-cli = qwen_cli.main:main
